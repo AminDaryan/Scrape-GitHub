@@ -474,7 +474,7 @@ def print_results(results):
     """Print a compact console table of per-paper results with example counts."""
     W = 110
     print("\n" + "=" * W)
-    print(f"{'#':<4} {'STATUS':<10} {'CONF':<8} {'# EX':<6} {'EXAMPLE TYPES':<30} TITLE")
+    print(f"{'#':<4} {'STATUS':<10} {'# EX':<6} {'EXAMPLE TYPES':<30} TITLE")
     print("=" * W)
 
     for i, r in enumerate(results, 1):
@@ -488,8 +488,7 @@ def print_results(results):
 
         n_ex        = len(r.get("example_entries", []))
         title_short = r["title"][:48] + ("..." if len(r["title"]) > 48 else "")
-        conf        = r.get("confidence") or "-"
-        print(f"{i:<4} {icon:<10} {conf:<8} {n_ex:<6} {types_str:<30} {title_short}")
+        print(f"{i:<4} {icon:<10} {n_ex:<6} {types_str:<30} {title_short}")
 
         if r.get("evidence"):
             print(f"       evidence: {r['evidence']}")
